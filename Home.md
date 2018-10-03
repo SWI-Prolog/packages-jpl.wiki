@@ -29,9 +29,9 @@ The objectives of JPL are to:
 
 I have forked the main JPL Github repo mainly for two reasons:
 
-1. Fix this issue [#9](<https://github.com/SWI-Prolog/packages-jpl/issues/9>) that preclude Java to perform queries on specific SWI modules.
+1. To fix issue [#9](<https://github.com/SWI-Prolog/packages-jpl/issues/9>) that preclude Java to perform queries on specific SWI modules.
   * This issue has been resoled and merged into the master branch of JPL in pull request [#10](https://github.com/SWI-Prolog/packages-jpl/pull/10) and hopefully will be available in SWI 7.7.X release.
-2. Expose JPL repo as a Maven repo, so it can be obtained automatically as a dependency via [JitPack](https://jitpack.io/).
+2. To expose JPL repo as a Maven repo, so it can be obtained automatically as a dependency via [JitPack](https://jitpack.io/).
 
 More generally, I am using SWI+JPL to provide Prolog knowledgebase management to [SARL agent systems](http://www.sarl.io/). To do so, I have developed a SARL Capacity and Skill [SARL-PROLOG-CAP](https://bitbucket.org/ssardina-research/sarl-prolog-cap) that SARL agents can use to access SWI Prolog knowledgbases.  
 
