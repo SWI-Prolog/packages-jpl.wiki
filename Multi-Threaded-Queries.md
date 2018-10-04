@@ -91,12 +91,18 @@ On the other hand, suppose we try to fetch a next solution for `query1` while `q
 This will break if `query2` can yield more than one solution, because it will stay open at the point that we are trying to a new solutions for `query1`! Remember the open queries form a sort of _stack_ and hence one can only operate on the query at the top of the stack, the "active" one. This code will yield an error of this form:
 
     [Thread 1 (main) at Thu Oct  4 19:42:08 2018] pl-vmi.c:2024: PL_next_solution: Assertion failed: FR == &QF>top_frame
-   C-stack trace labeled "assert_fail":
+
+     C-stack trace labeled "assert_fail":
       [0] PL_strtod() at ??:? [0x7fd791e00ff4]
       [1] __assert_fail() at ??:? [0x7fd791dd0127]
       [2] PL_next_solution() at ??:? [0x7fd791d4910a]
       [3] Java_org_jpl7_fli_Prolog_next_1solution() at ??:? [0x7fd7716142a1]
     Aborted
+
+For sure, you do not want to see this... :-)
+
+
+## Passing around Queries across threads
 
 
 
