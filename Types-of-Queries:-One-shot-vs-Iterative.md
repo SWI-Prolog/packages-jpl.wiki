@@ -27,7 +27,7 @@ The two methods for operating with iterative queries are:
 
 * `boolean hasMoreSolutions()`: This will actually command the Prolog engine attached (if none yet, will attach one) to seek the _next_ solution. If one is found, `true` will be returned, and the solution bindings will be available if needed. If there are no more solutions, then the query will be immediately closed.
     * There are two other renamings of this method: `hasNext()` and `hasMoreElements()`.
-* `Map<String, Term>` nextSolution()`: This method will fetch (from the Prolog engine) and return the current solution binding found in the last `hasMoreSolutions()` called. Note that it _will not instruct Prolog to find the next solution_. So, if called multiple times without calling `hasMoreSolutions()` the same binding will be returned over and over.
+* `Map<String, Term> nextSolution()`: This method will fetch (from the Prolog engine) and return the current solution binding found in the last `hasMoreSolutions()` called. Note that it _will not instruct Prolog to find the next solution_. So, if called multiple times without calling `hasMoreSolutions()` the same binding will be returned over and over.
     * There are two other renamings of this method: `next()` and `nextElement()`.
 
 
