@@ -48,8 +48,8 @@ As stated, once a Query is activated in a JVM thread, a Prolog engine is attache
 
 When using one-shot queries (e.g., `hasSolution()` or `oneSolution()`), then the query is opened, solved, and _closed immediately_, which means that the engine used for the query is returned back to the pool right away. If a next query in the thread is issued, it may then end up using another engine, if the engine used before is not available anymore (as some other thread-query has attached to it).
 
-However, each JVM thread can only attach to at most one SWI Prolog engine. This implies that if one has to be a bit careful nesting iterator queries (e.g., `hasMoreSolution()` and `nextSolution()`). Basically,
-a JVM thread may nest (stack) two or more active queries, but it **may not interleave the retrieval of solutions** from two open queries. If you want to retrieve a new solution for a past iterator-type query that is still open in the thread, all queries done after that must be closed.
+However, **each JVM thread can only attach to at most one SWI Prolog engine**. This implies that if one has to be a bit careful nesting iterator queries (e.g., `hasMoreSolution()` and `nextSolution()`). Basically,
+a JVM thread may nest two or more active queries, thus forming a _stack_ of open queries. It is only possible to operate on the query at the top of the stack, the open query. Hence, the thread **may not interleave the retrieval of solutions** from two open queries. If you want to retrieve a new solution for a past iterator-type query that is still open in the thread, all queries done after that must be closed.
 
 For example, this will work well:
 
@@ -88,7 +88,17 @@ On the other hand, suppose we try to fetch a next solution for `query1` while `q
          }
       }
 
-This will break if `query2` can yield more than one solution, because it will stay open at the point that we are trying to a new solutions for `query1`! Remember the open queries form a sort of _stack_ and hence one can only operate on the query at the top of the stack, the "active" one.
+This will break if `query2` can yield more than one solution, because it will stay open at the point that we are trying to a new solutions for `query1`! Remember the open queries form a sort of _stack_ and hence one can only operate on the query at the top of the stack, the "active" one. This code will yield an error of this form:
+
+    [Thread 1 (main) at Thu Oct  4 19:42:08 2018] pl-vmi.c:2024: PL_next_solution: Assertion failed: FR == &QF>top_frame
+   C-stack trace labeled "assert_fail":
+      [0] PL_strtod() at ??:? [0x7fd791e00ff4]
+      [1] __assert_fail() at ??:? [0x7fd791dd0127]
+      [2] PL_next_solution() at ??:? [0x7fd791d4910a]
+      [3] Java_org_jpl7_fli_Prolog_next_1solution() at ??:? [0x7fd7716142a1]
+    Aborted
+
+
 
 
 
