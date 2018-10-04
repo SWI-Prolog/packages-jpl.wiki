@@ -106,6 +106,13 @@ For sure, you do not want to see this... :-)
 
 ## Passing around Queries across threads
 
+A `Query` object can be passed to another thread, as long as it has _not_ yet been opened. Trying to pass an open Query to another thread will result in segmentation fault.
+
+However, and interestingly, you can pass a closed query object to other threads, even to multiple ones. These threads can then activate the query and iterate through the solution. Importantly, because it is the same Query object, there will be one "joint" iteration. This means that if thread 1 retrieves the first solution by execution `.hasNext()`, then this will affect all other threads having the Query: when another one executes `.hasNext()` on such Query object, it will get the _second_ solution!
+
+
+
+
 
 
 
