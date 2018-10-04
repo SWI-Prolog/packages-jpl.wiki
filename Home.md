@@ -19,7 +19,7 @@ The objectives of JPL are to:
 ### Important Links
 
 * The main current JPL 7 site: <https://jpl7.org/)
-  * It includes the Java API (to access Prolog from Java) and the Prolog API (to access Java from Prolog).
+  * It includes the [Java API](https://jpl7.org/JavaApiOverview.jsp) (to access Prolog from Java) and the [Prolog API](https://jpl7.org/PrologApiOverview.jsp) (to access Java from Prolog).
 * The main Github repository for JPL 7 (which this one is a fork of): <https://github.com/SWI-Prolog/packages-jpl> 
 * The documentation of SWI `library(jpl)`: <http://www.swi-prolog.org/pldoc/man?section=jpl>
 * The old JPL 3.x documentation: <http://www.swi-prolog.org/packages/jpl/>
