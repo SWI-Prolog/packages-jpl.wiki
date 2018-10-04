@@ -113,7 +113,7 @@ This will break if `query2` can yield more than one solution, because it will st
 For sure, you do not want to see this... :-)
 
 
-## Passing Around Queries Across threads
+## Passing Around Queries Across Threads
 
 Passing Queries around threads is dangerous, due to the way that these are associated to Prolog engines attached the the thread a query is running on. Unless really needed, I recommend not doing so; it is best to duplicate the query.
 
