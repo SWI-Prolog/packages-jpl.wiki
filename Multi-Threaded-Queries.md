@@ -53,39 +53,40 @@ a JVM thread may nest (stack) two or more active queries, but it **may not inter
 
 For example, this will work well:
 
-   Query query1 = // obtain Query somehow``
-   for (int i = 0; i < 3 && query.hasMoreSolutions(); ++i) {
-        Map<String, Term> solution = query1.nextSolution();
-        // process solution...
-    }
-    Query query2 = // obtain new Query somehow
-    while (query2.hasMoreSolutions()) { // process all query2: open, process fully, close
-        Map<String, Term> solution = query2.nextSolution();
-        // process solution...
-    }
-    while (query1.hasMoreSolutions()) { // finish processing query1
-        Map<String, Term> solution = query2.nextSolution();
-        // process solution...
-    }
+    Query query1 = // obtain Query somehow``
+    for (int i = 0; i < 3 && query.hasMoreSolutions(); ++i) {
+         Map<String, Term> solution = query1.nextSolution();
+         // process solution...
+     }
+     Query query2 = // obtain new Query somehow
+     while (query2.hasMoreSolutions()) { // process all query2: open, process fully, close
+         Map<String, Term> solution = query2.nextSolution();
+         // process solution...
+     }
+     while (query1.hasMoreSolutions()) { // finish processing query1
+         Map<String, Term> solution = query2.nextSolution();
+         // process solution...
+     }
 
 Here, while `query1` remains open while processing `query2`, new solutions for `query1` are only fetched _after `query2` has closed_ due to solution exhaustion. Observe that because  `query1` remains open, `query2` will run on the same attached engine.
 
 On the other hand, suppose we try to fetch a next solution for `query1` while `query2` is still open and active:
 
-   Query query1 = // obtain Query somehow``
-   for (int i = 0; i < 3 && query.hasMoreSolutions(); ++i) {
-        Map<String, Term> solution = query1.nextSolution();
-        // process solution for query1
-    }
-    Query query2 = // obtain new Query somehow
-    while (query2.hasMoreSolutions()) { // process all query2: open, process fully, close
-        Map<String, Term> solution = query2.nextSolution();
-        // process solution for query2
+    Query query1 = // obtain Query somehow``
+    for (int i = 0; i < 3 && query.hasMoreSolutions(); ++i) {
+         Map<String, Term> solution = query1.nextSolution();
+         // process solution for query1
+     } 
+     Query query2 = // obtain new Query somehow
+     while (query2.hasMoreSolutions()) { // process all query2: open, process fully, close
+         Map<String, Term> solution = query2.nextSolution();
+         // process solution for query2
 
-       if (query1.hasMoreSolutions()) {  // THIS MAY/WILL BREAK! nested query2 is still open/active
-            Map<String, Term> solution = query1.nextSolution();
-           // process new solution for query1...
-    }
+         if (query1.hasMoreSolutions()) {  // THIS MAY/WILL BREAK! nested query2 is still open/active
+              Map<String, Term> solution = query1.nextSolution();
+             // process new solution for query1...
+         }
+      }
 
 This will break if `query2` can yield more than one solution, because it will stay open at the point that we are trying to a new solutions for `query1`! Remember the open queries form a sort of _stack_ and hence one can only operate on the query at the top of the stack, the "active" one.
 
