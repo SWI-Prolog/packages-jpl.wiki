@@ -137,3 +137,17 @@ it is not possible to run the same query object _simultaneously_ in different th
 2. thread `A` finishes completely, thus detaching from the engine and returning it to the pool.
 
 Importantly, in the second case, when thread `B` tries to fetch the next solution, it will continue where thread `A` left, because the query remained open. That is, if thread `A` fetched the first 5 solutions and then died completely (the thread), then thread `B` will start from solution 6 onwards. Again, if thread `B` tries to fetch a solution while thread `A`  is still active with the query opened and an engine attached, segmentation fault will occur: the query is active in a Prolog engine, and that engine is already  attached to thread `A`.
+
+
+## More Information & Acknowledgments
+
+Much of the information reported here was obtained from @anionic and @JanWielemaker!
+
+More information about this can be found in the following documentation written and recently updated by @anionic:
+
+https://jpl7.org/JavaApiOverview.jsp#Multi-Threaded%20Queries
+
+as well in this related issue at Github: https://github.com/SWI-Prolog/packages-jpl/issues/15
+
+
+
