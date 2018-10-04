@@ -14,7 +14,7 @@ The second type of queries one can issue via JPL is the iterative type of query.
      Query query = Query("shop(ShopId, ShopLong, ShopLat, open)"); // get an open shop and its geo location
      boolean found = false;
      Map<String, Term> solution = new HashMap<String,Term>;
-     while (query.hasMoreSolutions() && !found) { // process all query2: open, process fully, close
+     while (query.hasMoreSolutions() && !found) { // until a good sol is found
          solution = query.nextSolution();
          float distance = GoogleDistance(ShopLong, ShopLat, myLong, myLat) // call to external tool
          if (distance < 10km) found = true
