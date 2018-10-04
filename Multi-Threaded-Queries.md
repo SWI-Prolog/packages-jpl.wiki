@@ -106,7 +106,9 @@ For sure, you do not want to see this... :-)
 
 ## Passing around Queries across threads
 
-A `Query` object can be passed to another thread, as long as it has _not_ yet been opened. Trying to pass an open Query to another thread will result in segmentation fault:
+Passing Queries around threads is dangerous, due to the way that these are associated to Prolog engines attached the the thread a query is running on. Unless really needed, I recommend not doing so; it is best to duplicate the query.
+
+In principle, a `Query` object can be passed to another thread, as long as it has _not_ yet been opened. Trying to pass an open Query to another thread will result in segmentation fault:
 
     JRE version: Java(TM) SE Runtime Environment (8.0_181-b13) (build 1.8.0_181-b13)
     # Java VM: Java HotSpot(TM) 64-Bit Server VM (25.181-b13 mixed mode linux-amd64 compressed oops)
@@ -114,24 +116,14 @@ A `Query` object can be passed to another thread, as long as it has _not_ yet be
     # C  [libswipl.so+0x32a7a]  PL_next_solution+0x9a
 
 
-However, and interestingly, one can pass a _closed_ query object to other threads, even to multiple ones. These threads can then activate the query and iterate through its solution. Importantly, because it is the same `Query` object, there will be one "joint" iteration. This means that if thread 1 retrieves the first solution by execution `.hasNext()`, then this will affect all other threads having the Query: when another one executes `.hasNext()` on such Query object, it will get the _second_ solution! The query will be attached to the same engine in all the threads.
+Interestingly, one can pass a _closed_ query object to other threads, even to multiple ones. These threads can then "activate" the query (by fetching its next solution) and iterate through its solutions. Said so, things can become quite tricky when doing so. Since at any point in time:
 
+1. an open query uses a Prolog engine from the pool; and
+2. an engine can only be attached to one thread, 
 
+it is not possible to run the same query object _simultaneously_ in different threads. You will get segmentation fault similar to the above. So, if one passes a query to threads A and B, and thread A opens it, then B has to hold of until either:
 
+1. thread A closes the query all together. In this case  the query is reset and inactive, and any thread can re-activate and re-open it; or
+2. thread A finishes completely, thus detaching from the engine and returning it to the pool.
 
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
+Importantly, in the second case, when thread B tries to fetch the next solution, it will continue where thread A left, because the query remained open. That is, if thread A fetched the first 5 solutions and then died completely (the thread), then thread B will start from solution 6 onwards. Again, if thread B tries to fetch a solution while thread A is still active with the query opened and an engine attached, segmentation fault will occur: the query is active in a Prolog engine, and that engine is already  attached to thread A.
