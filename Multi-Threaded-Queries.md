@@ -2,17 +2,22 @@ In the past, JPL relied on a _single_ underlying Prolog engine that could only h
 
 Then, Jan Wielemaker implemented a much more powerful mechanism in which a **pool of underlying SWI Prolog engines** is set-up and maintained; queries can then attach, use and detach, and available engines re-used across different Queries.
 
-In a nutshell, when a Query is activated in a given thread, an available engine is taken from the pool and _attached to a thread_. While attached, the thread can issue any number of Queries, using the engine it is attached to. When all Queries in the thread have been closed (explicitly via `Query.close()` or automatically by solution exhaustion), the engine is freed and returned to the pool (i.e., becomes available and able to attach to server another thread/queries). If no pool engine is available at the time a Query is activated in a thread, query activation (and the thread itself!) delays until one is freed. 
+In a nutshell, when a Query is activated (i.e., the first time a solution is searched for) in a given thread, an available SWI engine is taken from the pool and _attached to a thread_. While attached to an engine, a thread can issue any number of Queries (using the engine it is attached to) with the restriction not to nest retrival of solutions (see below for details). When all Queries in the thread have been closed (explicitly via `Query.close()` or automatically by solution exhaustion), the engine is freed and returned to the pool (i.e., becomes available and able to attach to server another thread/queries). If no pool engine is available at the time a Query is activated in a thread, query activation (and the thread itself!) delays until one is freed. 
 
 At this point, the pool contains ten (10) engines max (constant `JPL_MAX_POOL_ENGINES` in [`src/c/jpl.c`](https://github.com/SWI-Prolog/packages-jpl/blob/master/src/c/jpl.c). This means that there could be up to 10 "contemporaneously active queries" at any point. To handle more than that, one needs to make sure that queries are closed nicely and quickly,so that the Prolog engines can be returned to the pool and used them in other threads. We note that the first engine is "special" and once attached to a thread (the first one to issue a Query) it will remain attached to it forever; so practically one has 9 engines at disposal :-)
 
+We discuss below a few subtle points on how the pool of engines and Queries operate that may be worth taking into account when using JPL in your application.
 
-## Query Termination/Closure
 
-It is worth noting that if the programmer confines use of Query methods to `hasSolution()`, `oneSolution()`, and `allSolutions()`, that subset of the Query interface will close itself immediately after completion, thus releasing the engine used. For many programmers, these methods suffice. 
+## Query Opening & Termination
 
-However, if the `hasMoreSolutions()`, `hasMoreElements()`, `hasNext()`, `nextSolution()`, `next()`, or `nextElement()` methods are explicitly invoked, then he corresponding Query will remain open, either until all solutions have been retrieved (solution exhaustion) or the Query is explicitly closed with the `close()` method. 
-This means that if one is not careful enough, the whole pool can be used and the code reach a deadlock situation because a new Query is issued and it will wait until one is freed (which may never happen!).
+First, a query is open and become active when the _first solution is required_. The creation itself of a `Query` object does not activate/open the query and hence no engine is needed or attached that point. 
+
+Then, all one-shot query methods (`hasSolution()`, `oneSolution()`, `nSolutions(n)` and `allSolutions()`, will close the query itself immediately after completion, thus releasing the engine used. For many programmers, these methods suffice. 
+
+However, if a Query is processed as an iterator-based methods (using `hasMoreSolutions()`, `hasMoreElements()`, `hasNext()`, `nextSolution()`, `next()`, or `nextElement()`), then he corresponding Query will remain open, either until all solutions have been retrieved (solution exhaustion) or the Query is explicitly closed with the `close()` method. 
+ 
+This means that if one is not careful enough when using a Query iteratively, the whole pool of SWI engines can be used and the application code get to a deadlock situation: any new Query issued will block waiting for some engine to become available in the pool (which may never happen!).
 
 One way to achieve this is to process _all_ solutions, after which JPL will automatically close the query:
 
@@ -35,3 +40,66 @@ Another alternative is to explicitly close the Query once all required work has 
     query.close()
 
 Observe that we may exit the loop without exhausting all solutions, so we make sure we close the query.
+
+
+## Nesting Queries in the same JVM Thread
+
+As stated, once a Query is activated in a JVM thread, a Prolog engine is attached to the thread (and the query). The thread itself can issue nested queries of different sort and they will all make use of the same engine without blocking. This is good. 
+
+When using one-shot queries (e.g., `hasSolution()` or `oneSolution()`), then the query is opened, solved, and _closed immediately_, which means that the engine used for the query is returned back to the pool right away. If a next query in the thread is issued, it may then end up using another engine, if the engine used before is not available anymore (as some other thread-query has attached to it).
+
+However, each JVM thread can only attach to at most one SWI Prolog engine. This implies that if one has to be a bit careful nesting iterator queries (e.g., `hasMoreSolution()` and `nextSolution()`). Basically,
+a JVM thread may nest (stack) two or more active queries, but it **may not interleave the retrieval of solutions** from two open queries. If you want to retrieve a new solution for a past iterator-type query that is still open in the thread, all queries done after that must be closed.
+
+For example, this will work well:
+
+   Query query1 = // obtain Query somehow``
+   for (int i = 0; i < 3 && query.hasMoreSolutions(); ++i) {
+        Map<String, Term> solution = query1.nextSolution();
+        // process solution...
+    }
+    Query query2 = // obtain new Query somehow
+    while (query2.hasMoreSolutions()) { // process all query2: open, process fully, close
+        Map<String, Term> solution = query2.nextSolution();
+        // process solution...
+    }
+    while (query1.hasMoreSolutions()) { // finish processing query1
+        Map<String, Term> solution = query2.nextSolution();
+        // process solution...
+    }
+
+Here, while `query1` remains open while processing `query2`, new solutions for `query1` are only fetched _after `query2` has closed_ due to solution exhaustion. Observe that because  `query1` remains open, `query2` will run on the same attached engine.
+
+On the other hand, suppose we try to fetch a next solution for `query1` while `query2` is still open and active:
+
+   Query query1 = // obtain Query somehow``
+   for (int i = 0; i < 3 && query.hasMoreSolutions(); ++i) {
+        Map<String, Term> solution = query1.nextSolution();
+        // process solution for query1
+    }
+    Query query2 = // obtain new Query somehow
+    while (query2.hasMoreSolutions()) { // process all query2: open, process fully, close
+        Map<String, Term> solution = query2.nextSolution();
+        // process solution for query2
+
+       if (query1.hasMoreSolutions()) {  // THIS MAY/WILL BREAK! nested query2 is still open/active
+            Map<String, Term> solution = query1.nextSolution();
+           // process new solution for query1...
+    }
+
+This will break if `query2` can yield more than one solution, because it will stay open at the point that we are trying to a new solutions for `query1`! Remember the open queries form a sort of _stack_ and hence one can only operate on the query at the top of the stack, the "active" one.
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
