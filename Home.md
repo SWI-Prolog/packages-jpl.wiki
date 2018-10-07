@@ -12,9 +12,10 @@ The objectives of JPL are to:
 
 1. Setup and Install
     * [JPL-under-Mac-OS](JPL-under-Mac-OS): how to set it up under Mac OS.
-2. [Getting-Started:-An-Example-Tutorial](Getting-Started:-An-Example-Tutorial): a walkthrough how one would use JPL from Java.
-3. [Types-of-Queries:-One-shot-vs-Iterative](Types-of-Queries:-One-shot-vs-Iterative)
-4. Subtle aspects:
+2. [Getting-Started:-An-Example-Tutorial](https://github.com/ssardina-research/packages-jpl/wiki/Getting-Started:-An-Example-Tutorial/Getting-Started:-An-Example-Tutorial): a walkthrough how one would use JPL from Java.
+3. Specific Information:
+    * [Types-of-Queries:-One-shot-vs-Iterative](https://github.com/ssardina-research/packages-jpl/wiki/Getting-Started:-An-Example-Tutorial/Types-of-Queries:-One-shot-vs-Iterative): reference of the main high-level interface offered to access Prolog from Java.
+4. Subtle/Advanced Aspects:
     * [Multi-Threaded-Queries](Multi-Threaded-Queries): how to use JPL with iterative queries and multi-threaded applications.
    
 
