@@ -72,7 +72,7 @@ Ground query (those without variables) like the above are relatively straightfor
 
 Once we use variables, however, things get a bit more complicated. Using the `Variable` class, we can construct a non ground query; and using other methods of `Query` we can obtain a solution in the form of a `java.util.Map`.  If the `Query` has one or more solutions, then its `Query.oneSolution()` method returns a `Map<String,Term>` representing the first solution, otherwise it returns null:
 
-      Variable X = new Variable();
+      Variable X = new Variable("X");
       Query q4 = 
           new Query( 
               "descendent_of", 
