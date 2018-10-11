@@ -1,10 +1,38 @@
 Say you want to develop JPL further, to extend it or address some bug.
 
-The first thing to understand is that JPL has two parts:
+## JPL Components
+
+The first thing to understand is that JPL has three parts:
 
 1. C code (in `src/c`) implementing the bridge between Java and SWI Prolog (as installed in the specific architecture where execution will happen). This code uses the [Java Native Interface (JNI)](https://docs.oracle.com/javase/8/docs/technotes/guides/jni/) programming framework, and is basically file `src/c/jpl.c`
     * Check [this](https://www.baeldung.com/jni) and [this](http://www.ntu.edu.sg/home/ehchua/programming/java/javanativeinterface.html) tutorials for understanding how JNI can be used.
 2. Java code (in `src/java`) implementing the [Java-side API](https://jpl7.org/JavaApiOverview.jsp) interface of JPL to access Prolog. Basically this is a set of objects and methods to use SWI Prolog from Java. For example, objects that represent Prolog atom and terms, and methods to prove a goal and access the solution bindings. 
-3. Prolog code (basically `jpl.pl`) implementing the [Prolog API](https://jpl7.org/PrologApiOverview.jsp) for access Java, for example to create an object or call a method of a given object.
+3. Prolog code (basically `jpl.pl`) implementing the [Prolog API](https://jpl7.org/PrologApiOverview.jsp) for access Java, for example to create an object or call a method of a given object. The reference documentation for the Prolog API can be found [here](http://www.swi-prolog.org/pldoc/doc/_SWI_/library/jpl.pl) too.
  
 Both the Java and Prolog sources will make use of the C JNI code.
+
+
+## Developing JPL
+
+The second thing to understand is that JPL is just a package on the overall SWI Prolog system. So, to compile the whole JPL, one needs to core SWI system as the JPL C component (`libswipl.so`) links against the core SWI library (e.g., `libswipl.so`).
+
+If, however, one only needs to change the Java API, one can deal with the JPL framework in isolation, see below.
+
+So, first we get everything needed:
+
+```bash
+git clone git@github.com:SWI-Prolog/swipl-devel.git    // get main SWI distribution
+cd swipl-devel/                                      
+git submodule update --init packages/jpl               // get JPL package source code
+git submodule update --init packages/plunit            // get unit testing support SWI library 
+```
+
+Now, build the system obtained (SWI+JPL+PLUNIT) using CMAKE:
+
+```bash
+mkdir build
+cd build
+cmake -DINSTALL_DOCUMENTATION=OFF ..
+make
+ctest -V -R jpl:prolog_in_java
+```
