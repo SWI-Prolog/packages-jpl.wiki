@@ -1,6 +1,6 @@
 Say you want to develop JPL further, to extend it or address some bug.
 
-## JPL Components
+## JPL Architecture/Components
 
 The first thing to understand is that JPL has three parts:
 
@@ -34,5 +34,6 @@ mkdir build
 cd build
 cmake -DINSTALL_DOCUMENTATION=OFF ..
 make
-ctest -V -R jpl:prolog_in_java
+ctest -V -R jpl:prolog_in_java  // run test of Java calling Prolog
+ctest -V -R jpl:java_in_prolog  // run test of SWI calling Java
 ```
