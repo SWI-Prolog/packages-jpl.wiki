@@ -12,7 +12,7 @@ The first thing to understand is that JPL has three parts:
 Both the Java and Prolog sources will make use of the C JNI code.
 
 
-## Developing JPL
+## Setting up JPL fo development
 
 The second thing to understand is that JPL is just a package on the overall SWI Prolog system. So, to compile the whole JPL, one needs to core SWI system as the JPL C component (`libswipl.so`) links against the core SWI library (e.g., `libswipl.so`).
 
@@ -39,5 +39,34 @@ make
 ctest -V -R jpl:prolog_in_java  // run test of Java calling Prolog
 ctest -V -R jpl:java_in_prolog  // run test of SWI calling Java
 ```
+
+## Developing JPL
+
+At this point you have SWI + JPL for development. However, you cannot commit changes to neither repositories. You need to do the changes in your own fork of JPL and once happy probably propose a pull request for the SWI+JPL developers to adopt (by merging your code into the main JPL repo).
+
+So, as an example, I have my own fork of JPL at <https://github.com/ssardina-research/packages-jpl> and in that repo I have, say, a branch called `proposal` where I will do changes to later issue as pull requests to the main [JPL repo](https://github.com/SWI-Prolog/packages-jpl).
+
+Because packages in the SWI distribution are independent git submodules, we can "attach" our JPL fork in the whole development set-up we build above:
+
+```bash
+<we assume we are at the main SWI local git repo, that is, swipl-devel/
+cd packages/jpl/
+git remote add ssardina git@github.com:ssardina-research/packages-jpl.git
+git fetch --all      // will fetch all the info of branches in the new remote ssardina
+git branch --track proposal ssardina/proposal // local branch proposal will start tracking ssardina/proposal
+<do all your changes>
+git push ssardina // assuming you are happy with the changes
+```
+
+Now we build:
+
+```bash
+cd ../../build
+cmake -DINSTALL_DOCUMENTATION=OFF ..
+make -C packages/jpl clean // clean the JPL previous compile
+make
+```
+
+
 
 
