@@ -27,6 +27,8 @@ git submodule update --init packages/jpl               // get JPL package source
 git submodule update --init packages/plunit            // get unit testing support SWI library 
 ```
 
+Next, make sure that any SWI Prolog system install that you have does not interfere with your development install. Make sure you do not `LD_PRELOAD` or `LD_LIBRARY_PATH` pointing to your local install version of `libswipl.so` (e.g., `/usr/lib/swi-prolog/lib/amd64/libjpl.so`). Otherwise your development will use that system install, which is not what you want. 
+
 Now, build the system obtained (SWI+JPL+PLUNIT) using CMAKE:
 
 ```bash
@@ -37,3 +39,5 @@ make
 ctest -V -R jpl:prolog_in_java  // run test of Java calling Prolog
 ctest -V -R jpl:java_in_prolog  // run test of SWI calling Java
 ```
+
+
