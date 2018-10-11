@@ -16,7 +16,6 @@ Both the Java and Prolog sources will make use of the C JNI code.
 
 The second thing to understand is that JPL is just a package on the overall SWI Prolog system. So, to compile the whole JPL, one needs to core SWI system as the JPL C component (`libswipl.so`) links against the core SWI library (e.g., `libswipl.so`).
 
-If, however, one only needs to change the Java API, one can deal with the JPL framework in isolation, see below.
 
 So, first we get everything needed:
 
@@ -65,8 +64,96 @@ cd ../../build
 cmake -DINSTALL_DOCUMENTATION=OFF ..
 make -C packages/jpl clean // clean the JPL previous compile
 make
+ctest -V -R jpl  // run tests to check nothing broke
 ```
 
+Of course, the first time you will probably not have your `proposal` branch in your fork. So you can create one as follows:
+
+
+```bash
+<we assume we are at the main SWI local git repo, that is, swipl-devel/
+cd packages/jpl/
+git remote add ssardina git@github.com:ssardina-research/packages-jpl.git
+git checkout -b proposal
+<do all your changes>
+git push -u ssardina proposal  // push new branch to remote ssardina and start tracking
+```
+
+Now you have a local branch `proposal` tracking a remote branch in `ssardina` for it.
+
+
+**NOTE:** If you are only expecting to change the Java API, then you can just work with the `packages-jpl` distribution in isolation. This will compile just the Java classes and produce a corresponding JAR file for use. However, in this case you would have to have an SWI system installed system-wide and make sure your application uses your updated JPL JAR file and not the system installed one.
+
+
+## Unit Testing Output
+
+This is how it looks when the tests are run error-free:
+
+```bash
+[ssardina@Thinkpad-X1 build]$ ctest -V -R jpl:prolog_in_java
+UpdateCTestConfiguration  from :/home/ssardina/git/soft/prolog/swipl-devel.git/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/ssardina/git/soft/prolog/swipl-devel.git/build/DartConfiguration.tcl
+Test project /home/ssardina/git/soft/prolog/swipl-devel.git/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 13
+    Start 13: jpl:prolog_in_java
+
+13: Test command: /usr/bin/env "SWI_HOME_DIR=../../home" "TEST_JPL=../../../packages/jpl/test_jpl.pl" "/usr/lib/jvm/java-8-oracle/bin/java" "-Djava.library.path=." "-classpath" "/usr/share/java/junit.jar:src/java/jpl.jar:src/java/jpltest.jar" "junit.textui.TestRunner" "org.jpl7.test.TestJUnit"
+13: Test timeout computed to be: 9.99988e+06
+13: .........................................
+13: .........................................
+13: ......................................
+13: Time: 0.06
+13: 
+13: OK (120 tests)
+13: 
+1/1 Test #13: jpl:prolog_in_java ...............   Passed    0.35 sec
+
+The following tests passed:
+	jpl:prolog_in_java
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.36 sec
+[ssardina@Thinkpad-X1 build]$ ctest -V -R jpl:java_in_prolog
+UpdateCTestConfiguration  from :/home/ssardina/git/soft/prolog/swipl-devel.git/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/ssardina/git/soft/prolog/swipl-devel.git/build/DartConfiguration.tcl
+Test project /home/ssardina/git/soft/prolog/swipl-devel.git/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 12
+    Start 12: jpl:java_in_prolog
+
+12: Test command: /home/ssardina/git/soft/prolog/swipl-devel.git/build/src/swipl "-p" "foreign=:/home/ssardina/git/soft/prolog/swipl-devel.git/build/packages/plunit" "-p" "library=:/home/ssardina/git/soft/prolog/swipl-devel.git/packages/plunit" "-f" "none" "-s" "/home/ssardina/git/soft/prolog/swipl-devel.git/packages/jpl/test_jpl.pl" "-g" "test_jpl" "-t" "halt"
+12: Test timeout computed to be: 9.99988e+06
+12: % PL-Unit: jpl .......................................................................................... done
+12: % 3 tests are blocked:
+12: % /home/ssardina/git/soft/prolog/swipl-devel.git/packages/jpl/test_jpl.pl:610:
+12: 	test method_static_echo_float_4: we do not yet widen unbounded integers to floats or doubles
+12: % /home/ssardina/git/soft/prolog/swipl-devel.git/packages/jpl/test_jpl.pl:914:
+12: 	test set_field_static_shadow_1: we do not yet resolve same-named shadowed fields
+12: % /home/ssardina/git/soft/prolog/swipl-devel.git/packages/jpl/test_jpl.pl:1193:
+12: 	test throw_java_exception_1: part of the error term is nondeterministic: we need to match with _
+12: % 90 tests passed
+1/1 Test #12: jpl:java_in_prolog ...............   Passed    0.35 sec
+
+The following tests passed:
+	jpl:java_in_prolog
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.35 sec
+[ssardina@Thinkpad-X1 build]$ 
+```
 
 
 
