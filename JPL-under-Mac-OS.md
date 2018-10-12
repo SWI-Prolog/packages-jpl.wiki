@@ -1,6 +1,8 @@
 # Making JPL work under Mac OS
 
 (notes from student The Champion in the context of my AOPD course in 2018)
+
+Before check [this issue](https://github.com/SWI-Prolog/packages-jpl/issues/2#event-1900141361) entry.
  
 There is an issue with using JPL in Mac OS due to a linking error in JPL. Here Theo describes his solution (edited with some extra info): 
 
