@@ -11,7 +11,7 @@ The objectives of JPL are to:
 ## Wiki Outline
 
 1. Setup and Install
-    * [JPL-Under-Linux---Windows](JPL-Under-Linux---Windows).
+    * [JPL-Under-Linux-and-Windows](JPL-Under-Linux-and-Windows).
     * [JPL-under-Mac-OS](JPL-under-Mac-OS): how to set it up under Mac OS.
     * [Developing-JPL](Developing-JPL): how to set-up a development install for JPL.
 2. [Getting-Started:-An-Example-Tutorial](https://github.com/ssardina-research/packages-jpl/wiki/Getting-Started:-An-Example-Tutorial/Getting-Started:-An-Example-Tutorial): a walkthrough how one would use JPL from Java.
