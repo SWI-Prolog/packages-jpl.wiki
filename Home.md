@@ -11,7 +11,7 @@ JPL has been integrated into the full SWI-Prolog distribution starting with vers
 ## TABLE OF CONTENTS
 
 1. Setup and Install
-    * [Installing JPL in Linux and Windows](INSTALL).
+    * [Installing JPL in Linux and Windows](Installing-&-Using-JPL).
     * [Installing JPL in MacOS](INSTALL-MacOS): how to set it up under Mac OS.
     * [Developing JPL](Developing-JPL): how to set-up a development install for JPL.
 2. Guides and Tutorials:
