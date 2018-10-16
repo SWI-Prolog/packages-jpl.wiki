@@ -1,9 +1,9 @@
 1. [Home](Home)
 2. Setup & Install
-    * [General Info](Installing-&-Using-JPL-in-Linux).
+    * [General Info](Installing-&-Using-JPL).
     * [Linux](Installing-&-Using-JPL-in-Linux).
     * [Windows](Installing-&-Using-JPL-in-Windows).
-    * [Linux](Installing-&-Using-JPL-in-MacOs).
+    * [MacOS](Installing-&-Using-JPL-in-MacOs).
     * [Developing JPL](Developing-JPL)
 3. APIs Provided:
     * [Java API](JavaAPI)
