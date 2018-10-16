@@ -1,5 +1,3 @@
-# Making JPL work under Mac OS
-
 (notes from student The Champion in the context of my AOPD course in 2018)
 
 Before check [this issue](https://github.com/SWI-Prolog/packages-jpl/issues/2#event-1900141361) entry.
