@@ -1,5 +1,3 @@
-### OBJECTIVES
-
 The objectives of JPL are to:
 
 1. enable Prolog applications to exploit any Java classes, instances, methods etc. (without requiring any wrappers, metadata etc. to be set up first);
