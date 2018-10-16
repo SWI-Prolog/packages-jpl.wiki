@@ -6,7 +6,7 @@ In its current version, JPL supports the _embedding of a Prolog engine within th
 
 JPL is designed in two layers, a low-level interface to the Prolog FLI and a high-level Java interface for the Java programmer who is not concerned with the details of the Prolog FLI.  The low-level interface is provided for C programmers who may wish to port their C implementations which use the FLI to Java with minimal fuss. The current version of JPL only works with SWI-Prolog.
 
-JPL has been integrated into the full SWI-Prolog distribution starting with version 5.4.x, including binaries for MS-Windows and a Linux RPM. Check an overview of its many versions [here](Versions) and the overaching [ojectives](Objectives) of JPL.
+JPL has been integrated into the full SWI-Prolog distribution starting with version 5.4.x, including binaries for MS-Windows and a Linux RPM. Check an overview of its many [versions](Versions) and the overaching [ojectives](Objectives) of JPL.
 
 ## TABLE OF CONTENTS
 
