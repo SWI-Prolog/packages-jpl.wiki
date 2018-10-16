@@ -12,10 +12,10 @@ JPL has been integrated into the full SWI-Prolog distribution starting with vers
 
 1. Setup and Install
     * [Installing JPL in Linux and Windows](INSTALL).
-    * [Installing JPL in MacOS](JPLunderMacOS): how to set it up under Mac OS.
-    * [Developing JPL](DevelopingJPL): how to set-up a development install for JPL.
+    * [Installing JPL in MacOS](INSTALL-MacOS): how to set it up under Mac OS.
+    * [Developing JPL](Developing-JPL): how to set-up a development install for JPL.
 2. Guides and Tutorials:
-    * [Getting Started: A Tutorial](GettingStartedAnExampleTutorial): a walkthrough how one would use JPL from Java.
+    * [Getting Started: A Tutorial](Getting-Started---An-Example-Tutorial): a walkthrough how one would use JPL from Java.
 3. To provide a dynamic, bidirectional, interface between SWI-Prolog and Java runtimes, JPL offers two APIs:
     * The [Java API](JavaAPI): this interface comprises public Java classes which support:
         * constructing Java representations of Prolog terms and queries;
