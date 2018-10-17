@@ -14,11 +14,11 @@ Java API - overview
     * [Obtaining one Solution](#obtaining-one-solution)
     * [Obtaining all Solutions](#obtaining-all-solutions)
     * [Ground Queries - Discovering whether a query has any solutions](#ground-queries---discovering-whether-a-query-has-any-solutions)
-    * [Terminating Queries - Terminating Queries](#terminating-queries---terminating-queries)
+    * [Terminating Queries](#terminating-queries)
  * [Multi-Threaded Queries - Queries from multi-threaded applications](#multi-threaded-queries---queries-from-multi-threaded-applications)
  * [Exceptions](#exceptions)
  * [Debugging](#debugging)
- * [Version information](#version---version-information)
+ * [Version information](#version-information)
  * [Gotchas](#gotchas)
     * [arg indexing](#arg-indexing)
     * [representing @(null)](#representing-null)
@@ -313,7 +313,7 @@ public final boolean hasSolution();
 
 This method is equivalent to calling **oneSolution** and asking whether the return value is non-**null** (i.e. whether the query succeeded).
 
-#### Terminating Queries - Terminating Queries
+#### Terminating Queries
 
 Queries terminate automatically when `hasNext()` returns `false` (or when `next()` throws an exception), and once a query has terminated, its engine is returned to the pool for reuse (by any thread).
 
