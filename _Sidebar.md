@@ -10,6 +10,9 @@
 3. APIs Provided:
     * [Java API](Java-API)
     * [Prolog API](Prolog-API)
+4. Reference Doc:
+    * Java API's [JavaDoc](https://jpl7.org/doc/index.html)
+    * Prolog API's [SWIDoc](http://www.swi-prolog.org/pldoc/doc_for?object=section%28%27packages/jpl.html%27%29)
 4. Specific Information:
     * [Queries Types](Types-of-Queries---One-shot-vs-Iterative)
     * [Multi Threaded Queries](Multi-Threaded-Queries)
