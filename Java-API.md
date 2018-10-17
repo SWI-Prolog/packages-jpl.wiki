@@ -9,7 +9,7 @@ Java API - overview
     * [Integers](#integers)
     * [Floats](#floats)
     * [Compound Terms](#compound-terms)
- * [Creating Queries - Queries](#creating-queries---queries)
+ * [Creating Queries](#creating-queries)
  * [Querying Prolog](#querying-prolog)
     * [Obtaining one Solution](#obtaining-one-solution)
     * [Obtaining all Solutions](#obtaining-all-solutions)
@@ -213,7 +213,7 @@ To obtain the *ith* argument of a compound (numbered from 0), use the **arg0()**
 public Term arg0(int i);
 ```
 
-### Creating Queries - Queries
+### Creating Queries
 
 A **Query** contains a **Term**, representing a Prolog goal:
 
