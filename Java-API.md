@@ -18,7 +18,7 @@ Java API - overview
  * [Multi-Threaded Queries - Queries from multi-threaded applications](#multi-threaded-queries---queries-from-multi-threaded-applications)
  * [Exceptions](#exceptions)
  * [Debugging](#debugging)
- * [Version - Version information](#version---version-information)
+ * [Version information](#version---version-information)
  * [Gotchas](#gotchas)
     * [arg indexing](#arg-indexing)
     * [representing @(null)](#representing-null)
@@ -374,7 +374,7 @@ the data is the **Atom**'s name. The arguments of **Compounds** are represented 
 
 Viewing the structure of a term or query can be useful in determining whether an error lies on the Prolog or Java side of your JPL applications.
 
-### Version - Version information
+### Version Information
 
 To obtain the current version of JPL you are using, you may obtain a static reference to the `org.jpl7.Version` class by calling the `org.jpl7.JPL#version` static method. This will return a `org.jpl7.Version` structure, which has the following final fields:
 
