@@ -1,4 +1,6 @@
 1. [Home](Home)
+    * [JPL Objectives](Objectives)
+    * [Versions](Versions)
 2. Setup & Install
     * [General Info](Installing-&-Using-JPL).
     * [Linux](Installing-&-Using-JPL-in-Linux).
@@ -9,7 +11,6 @@
     * [Java API](Java-API)
     * [Prolog API](Prolog-API)
 4. Specific Information:
-    * [JPL Objectives](Objectives)
     * [Queries Types](Types-of-Queries---One-shot-vs-Iterative)
     * [Multi Threaded Queries](Multi-Threaded-Queries)
 5. Guides
