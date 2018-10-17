@@ -27,12 +27,15 @@ JPL has been integrated into the full [SWI-Prolog](http://www.swi-prolog.org/) d
         * creating instances (objects) of Java classes (built-in and user-defined);
         * calling methods of Java objects (and static methods of classes), perhaps returning values or object references
         * getting and setting the values of fields of Java objects and classes.
-4. Specific Information:
+4. Reference API doc:
+    * [JavaDoc for Java API](https://jpl7.org/doc/index.html)
+    * [Reference for Prolog API](http://www.swi-prolog.org/pldoc/doc_for?object=section%28%27packages/jpl.html%27%29): the reference doc for `library(jpl)`.
+5. Specific Information:
     * [JPL Objectives](Objectives): explanation of the ovearching aims behind JPL.
     * [Version History](Versions): a short overview of the various versions of JPL since its creation.
     * [Types of Queries: One shot vs Iterative](Types-of-Queries---One-shot-vs-Iterative): reference of the main high-level interface offered to access Prolog from Java.
     * [Multi Threaded Queries](Multi-Threaded-Queries): how to use JPL with iterative queries and multi-threaded applications.
-5. Applications: projects known where JPL has been used.
+6. Applications: projects known where JPL has been used.
 
 
 
