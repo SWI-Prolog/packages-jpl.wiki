@@ -6,8 +6,8 @@
     * [MacOS](Installing-&-Using-JPL-in-MacOs).
     * [Developing JPL](Developing-JPL)
 3. APIs Provided:
-    * [Java API](JavaAPI)
-    * [Prolog API](PrologAPI)
+    * [Java API](Java-API)
+    * [Prolog API](Prolog-API)
 4. Specific Information:
     * [JPL Objectives](Objectives)
     * [Queries Types](Types-of-Queries---One-shot-vs-Iterative)
