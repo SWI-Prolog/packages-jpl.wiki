@@ -2,7 +2,7 @@
     * [JPL Objectives](Objectives)
     * [Versions](Versions)
 2. Setup & Install
-    * [General Info](Installing-&-Using-JPL).
+    * [Using JPL](Installing-&-Using-JPL).
     * [Linux](Installing-&-Using-JPL-in-Linux).
     * [Windows](Installing-&-Using-JPL-in-Windows).
     * [MacOS](Installing-&-Using-JPL-in-MacOs).
