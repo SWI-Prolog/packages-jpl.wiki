@@ -1,6 +1,4 @@
-(notes from student The Champion in the context of my AOPD course in 2018)
-
-Before check [this issue](https://github.com/SWI-Prolog/packages-jpl/issues/2#event-1900141361) entry.
+First of all, you may want to check [this issue](https://github.com/SWI-Prolog/packages-jpl/issues/2#event-1900141361) entry.
  
 There is an issue with using JPL in Mac OS due to a linking error in JPL. Here Theo describes his solution (edited with some extra info): 
 
@@ -83,4 +81,6 @@ You can also do this in Eclipse:
  
 And that's it, your project will link and run properly on Mac OS ;)
 
-Thanks Theo!
+## Acknowledgements
+
+From Sebastian Sardina (RMIT University): this notes were provided by student Theo Champion in the context of my AOPD course in 2018. Thanks Theo!
