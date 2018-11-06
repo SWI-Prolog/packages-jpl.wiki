@@ -1,12 +1,10 @@
-(notes from student The Champion in the context of my AOPD course in 2018)
-
-Before check [this issue](https://github.com/SWI-Prolog/packages-jpl/issues/2#event-1900141361) entry.
+First of all, you may want to check [this issue](https://github.com/SWI-Prolog/packages-jpl/issues/2#event-1900141361) entry.
  
 There is an issue with using JPL in Mac OS due to a linking error in JPL. Here Theo describes his solution (edited with some extra info): 
 
 The problem was that SWI-Prolog come as a _relocatable_ app and the JPL library is therefore _run-path dependent_, causing the linking error when loaded without the proper run-path search paths. That is JPL does not know where SWI is.
  
-So, one way to solve this would to use a _not_ relocatable version of SWI-prolog such as the homebrew or macport installs. However, those do not include the JPL library. :-(
+So, one way to solve this would be to use a _not_ relocatable version of SWI-prolog such as the homebrew or macport installs. However, those do not include the JPL library. :-(
  
 The only option is therefore to manually remove the run-path dependencies from the lib using the `install_name_tool`: 
 
@@ -83,4 +81,6 @@ You can also do this in Eclipse:
  
 And that's it, your project will link and run properly on Mac OS ;)
 
-Thanks Theo!
+## Acknowledgements
+
+From Sebastian Sardina (RMIT University): this notes were provided by student Theo Champion in the context of my AOPD course in 2018. Thanks Theo!
