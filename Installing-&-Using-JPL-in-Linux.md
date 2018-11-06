@@ -19,3 +19,5 @@ Finally, to be **able to use JPL** you may need to make sure that:
 * Make sure `jpl.jar` is in your Java CLASSPATH. This is generally automatically done if environment variable `SWI_HOME_DIR` is correctly set to `/usr/lib/swi-prolog/`.
 
 To install JPL from scratch (e.g., to compiling it in order to develop it further) please refer to the [Developing JPL](Developing-JPL) guide.
+
+## Troubleshooting
