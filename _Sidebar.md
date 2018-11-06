@@ -2,10 +2,10 @@
     * [JPL Objectives](Objectives)
     * [Versions](Versions)
 2. Setup & Install
-    * [Using JPL](Installing-&-Using-JPL).
-    * [Linux](Installing-&-Using-JPL-in-Linux).
-    * [Windows](Installing-&-Using-JPL-in-Windows).
-    * [MacOS](Installing-&-Using-JPL-in-MacOs).
+    * [Using JPL](Installing-&-Using-JPL)
+    * [Linux](Installing-&-Using-JPL-in-Linux)
+    * [Windows](Installing-&-Using-JPL-in-Windows)
+    * [MacOS](Installing-&-Using-JPL-in-MacOs)
     * [Developing JPL](Developing-JPL)
 3. APIs Provided:
     * [Java API](Java-API)
