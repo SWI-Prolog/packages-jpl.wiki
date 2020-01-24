@@ -1,6 +1,6 @@
 # JPL - Java <-> SWI Prolog Interface
 
-**NOTE:** This Wiki have been ported to [JPL Documentation Website](https://jpl7.org/). Please visit that site for the latest version.
+**NOTE:** This Wiki has been ported to [JPL Documentation Website](https://jpl7.org/). Please visit that site for the latest version.
 
 ----------------------------
 
