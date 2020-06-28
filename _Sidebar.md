@@ -1,4 +1,4 @@
-1. [Packages and libraries needed](/#Packages-and-libraries-needed)
+1. [Packages and libraries needed](Home#Packages-and-libraries-needed)
 2. [Environment Variables](/#Environment-variables)
 3. [Set-up repo](/#Set-up-devel-repository-first-time)
 4. [Run un-installed SWIPL](/#Run-live-un-installed--swipl)
