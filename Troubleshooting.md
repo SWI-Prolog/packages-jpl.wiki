@@ -1,7 +1,4 @@
-## Troubleshooting
-
-
-### JPL not included in SWIPL compilation
+## JPL not included in SWIPL compilation
 
 For JPL to be included in the compilation, CMAKE has to be able to find Java and JNI:
 
@@ -21,7 +18,7 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64/
 
 
 
-### Cannot find `libjvm.so` (Prolog-calls-Java)
+## Cannot find `libjvm.so` (Prolog-calls-Java)
 
 When loading JPL module in Prolog:
 
@@ -47,7 +44,7 @@ or for OpenJDK
 ```bash
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/jvm/java-11-openjdk-amd64/lib/server/
 ```
-### FATAL ERROR: Could not find system resources
+## FATAL ERROR: Could not find system resources
 
 System is unable to find the SWI Prolog framework, including failing to find library `libswipl.so`.
 
@@ -62,7 +59,7 @@ Set-up:
 
 
 
-### Run-time error: `process.so: undefined symbol: Sfilefunctions`
+## Run-time error: `process.so: undefined symbol: Sfilefunctions`
 
 You need to tell the system to pre-load SWI main library:
 
@@ -73,13 +70,13 @@ export LD_PRELOAD=/home/ssardina/git/soft/prolog/swipl-devel.git/build/src/libsw
 Check [this post](https://answers.ros.org/question/132411/unable-to-load-existing-owl-in-semantic-map-editor/) and [what is preloading?](https://blog.cryptomilk.org/2014/07/21/what-is-preloading/)
 
 
-### Error "undefined symbol: PL_new_atom" when reading files #10
+## Error "undefined symbol: PL_new_atom" when reading files #10
 
 Check [this post](https://github.com/yuce/pyswip/issues/10).
 
 This is resovled by loading `libswipl.so` before by setting `LD_PRELOAD` as above.
 
-### ERROR source_sink `jar('jpl.jar')' does not exist
+## ERROR source_sink `jar('jpl.jar')' does not exist
 
 Some Prolog file is not able to find `jpl.jar` that it needs to call some class. We need to setup CLASSPATH to point to JPL:
 

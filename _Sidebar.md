@@ -6,6 +6,6 @@
 * [Running unit testing](Home#Running-unit-testing)
 * [Developing within an IDE](Home#Developing-jpl-within-an-ide)
 * [Common commands](Home#Common-commands-from-build)
-* [Error handling](Home#Error-handling)
+* [Error handling](ErrorHandling)
 * [Troubleshooting](Troubleshooting)
 

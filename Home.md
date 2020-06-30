@@ -232,11 +232,6 @@ src/swipl -x home/boot.prc -f none --home=home/ --no-signals
 ```
 
 
-## Error handling
-
-For information on SWIPL error handling, check the [Error generating support](https://www.swi-prolog.org/pldoc/man?section=error) library and the [Exception handling in ISO Prolog](http://www.deransart.fr/prolog/exceptions.html).
-
-
 
 
 
