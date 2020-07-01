@@ -104,11 +104,39 @@ sudo make install
 
 ## Run "live" un-installed  SWIPL 
 
-From `build/` directory (where CMAKE compiled SWIPL):
+We can run the compiled but uninstall SWIPL system as follows.
+
+Suppose that env variable `SWI_BULD` points to the dir where SWIPL was compiled via CMAKE, for example:
+
+```bash
+$ echo $SWI_BUILD 
+/home/ssardina/git/soft/prolog/swipl-devel.git/build/
+```
+
+So we can now run it as folows by setting the boot file via `-x` and the SWIPL root dir with `--home`:
+
+```bash
+$ $SWI_BUILD/src/swipl -x $SWI_BUILD/home/boot.prc -F swipl --home=$SWI_BUILD/home 
+
+Welcome to SWI-Prolog (threaded, 64 bits, version 8.3.1-34-g9adbe8ff1-DIRTY)
+SWI-Prolog comes with ABSOLUTELY NO WARRANTY. This is free software.
+Please run ?- license. for legal details.
+
+    CMake built from "/home/ssardina/git/soft/prolog/swipl-devel.git/build"
+
+For online help and background, visit https://www.swi-prolog.org
+For built-in help, use ?- help(Topic). or ?- apropos(Word).
+```
+
+Another possibility is to set the boot file and root folder by setting environment variables `SWI_HOME_DIR` and `SWIPL_BOOT_FILE` that SWIPL will understand.
+
+So, from `build/` directory (where CMAKE compiled SWIPL):
 
 ```bash
 /usr/bin/env "SWI_HOME_DIR=home" "SWIPL_BOOT_FILE=home/boot.prc"  src/swipl
 ```
+
+
 
 
 ## Special tags in commits for changelog
