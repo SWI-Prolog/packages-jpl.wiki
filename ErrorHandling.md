@@ -1,4 +1,3 @@
-
 Information on error handling:
 
 * [SWIPL Error generating support](https://www.swi-prolog.org/pldoc/man?section=error) library.

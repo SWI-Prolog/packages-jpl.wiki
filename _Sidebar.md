@@ -3,9 +3,9 @@
 * [Set-up repo](Home#Set-up-devel-repository-first-time)
 * [Run un-installed SWIPL](Home#Run-live-un-installed--swipl)
 * [Special tags for changelog](Home#Special-tags-in-commits-for-changelog)
-* [Running unit testing](Home#Running-unit-testing)
 * [Developing within an IDE](Home#Developing-jpl-within-an-ide)
 * [Common commands](Home#Common-commands-from-build)
+* [Checking and Testing](Testing)
 * [Error handling](ErrorHandling)
 * [Troubleshooting](Troubleshooting)
 
