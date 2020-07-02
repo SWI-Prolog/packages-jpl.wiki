@@ -25,8 +25,8 @@ sudo apt-get install \
         unixodbc-dev \
         zlib1g-dev libarchive-dev \
         libossp-uuid-dev \
-        libxext-dev libice-dev libjpeg-dev libxinerama-dev libxft-dev \
-        libxpm-dev libxt-dev \
+        libxext-dev libice-dev  libxinerama-dev libxft-dev \
+        libxt-dev libxpm-dev  libjpeg-dev \
         libdb-dev \
         libpcre3-dev \
         libyaml-dev \
@@ -48,6 +48,7 @@ As explained in `fnogatz`'s [swivm](https://github.com/fnogatz/swivm) repo, if y
 - `libarchive-dev`: Without, you can not unpack and install add-ons.
 - `libpcre3-dev`: Without, you have no regular expression support ([library(pcre)](http://www.swi-prolog.org/pldoc/doc/_SWI_/library/pcre.pl)).
 - `libyaml-dev`: Without, you have no YAML support ([library(yaml)](http://www.swi-prolog.org/pldoc/doc/_SWI_/library/yaml.pl)).
+- `libxt-dev`, `libxpm-dev`, `libjpeg-dev` (and maybe others) are needed for [xpce](https://www.swi-prolog.org/packages/xpce/).
 
 
 ## Environment Variables
