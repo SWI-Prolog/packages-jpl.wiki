@@ -82,11 +82,11 @@ mkdir build
 cd build
 
 # via make
-cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/swipl-git -DINSTALL_DOCUMENTATION=OFF ..
+cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/swipl-git -DINSTALL_DOCUMENTATION=OFF -DINSTALL_TESTS=ON ..
 make -j 8
 
 # via ninja  (faster)
-cmake -G Ninja -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/swipl-git -DINSTALL_DOCUMENTATION=OFF ..
+cmake -G Ninja -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/swipl-git -DINSTALL_DOCUMENTATION=OFF -DINSTALL_TESTS=ON ..
 ninja
 
 ctest -j 8 # run all tests (-j makes it faster!)
@@ -97,6 +97,8 @@ sudo make install
 
 **Notes:**
 
+* The `-DINSTALL_TESTS=ON` will install the test cases to test the system in the deployment environment.. In the case of JPL, this will only install the Prolog-calls-Java tests. 
+    * Once installed, tests can be run via goal `? - test_installation.`
 * The `unset` step is important if you have a distribution version installed in the system. See [this issue](https://github.com/SWI-Prolog/swipl-devel/issues/435) if you get `Could not find system resources` FATAL ERROR.
 * If there are other versions installed (e.g., distribution version) you need to make sure you are running the one you want; and you may need to setup `SWI_HOME_DIR` and `LD_LIBRARY_PATH` if the Prolog is embedded into C/Java so that the right version is used. See discussion above on how to keep many SWI versions and how to use these environment variables.
 * SWI provides a script to activate the current install under the `build/` dir of CMAKE or the local install. Please refer to script `../scripts/swipl-activate` in the [CMAKE documentation of SWI](https://github.com/SWI-Prolog/swipl-devel/blob/master/CMAKE.md).

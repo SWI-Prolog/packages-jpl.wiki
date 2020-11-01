@@ -18,7 +18,8 @@ Total Test time (real) =   1.35 sec
 Use `ctest -V -R  jpl`  to have the verbose version (long!).
 
 Below we cover both testing cases as well as how to do static checks on the Prolog API code using `check/0` nad `gxref/0`.
-
+   
+    
 
 ## Java calls Prolog via JUNIT4
 
@@ -157,3 +158,39 @@ true.
 ```
 
 Note how we are running the SWIPL development framework that is compiled but still not installed system wide.
+
+## Testing in deployment environment
+
+If the system was installed from a built using the CMAKE `-DINSTALL_TESTS=ON` flag, then tests will be installed. This is mostly intended for cross-compilation where you cannot run the test suite on the build host or you want tor some other reason to test the system in the deployment environment.
+
+To run the tests, issue the goal `? - test_installation.`
+
+```prolog
+[ssardina@Thinkpad-X1 swipl-devel.git]$ /usr/local/swipl-git/bin/swipl
+Welcome to SWI-Prolog (threaded, 64 bits, version 8.3.3-2-ga5e08cf2e-DIRTY)
+SWI-Prolog comes with ABSOLUTELY NO WARRANTY. This is free software.
+Please run ?- license. for legal details.
+
+For online help and background, visit https://www.swi-prolog.org
+For built-in help, use ?- help(Topic). or ?- apropos(Word).
+
+?- test_installation.
+% SWI-Prolog test suite.
+% To run all tests run ?- test.
+% 
+Running test set "syntax" ............................... done.
+Running test set "write_test" .............. done.
+Running test set "format_test" ......... done.
+Running test set "unify" .. done.
+Running test set "occurs_check" ...... done.
+Running test set "unifiable" ... done.
+Running test set "arithmetic" ...................................... done.
+Running test set "arithmetic_functions"  done.
+Running test set "floattest" ........ done.
+Running test set "gmp" ........................................................... done.
+Running test set "chars" .. done.
+Running test set "wchars" .. done.
+Running test set "depth_limit" .... done. 
+....
+
+``` 
